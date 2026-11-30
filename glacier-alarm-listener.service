@@ -1,5 +1,7 @@
 [Unit]
-After=ngfd.service pulseaudio.service
+Requisite=graphical-session.target
+PartOf=graphical-session.target
+After=graphical-session.target ngfd.service pulseaudio.service
 Requires=dbus.socket
 Wants=ngfd.service pulseaudio.service
 
