@@ -1,0 +1,4 @@
+module org.nemomobile.lipstick
+LauncherItem 1.0 LauncherItem.qml
+singleton LaunchLog 1.0 LaunchLog.qml
+Notification 1.0 Notification.qml

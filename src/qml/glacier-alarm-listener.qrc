@@ -8,5 +8,6 @@
         <file>components/ReminderDelegate.qml</file>
         <file>components/CalendarDelegate.qml</file>
         <file>components/ListViewItemForEvent.qml</file>
+        <file>components/ReminderNotifications.qml</file>
     </qresource>
 </RCC>
