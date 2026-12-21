@@ -12,11 +12,18 @@ set(CMAKE_INCLUDE_CURRENT_DIR ON)
 include(FeatureSummary)
 include(GNUInstallDirs)
 
+option(BUILD_TESTS "Build tests" OFF)
+
 set(QT_MIN_VERSION "5.11.0")
 find_package(Qt6 COMPONENTS Gui Qml Quick LinguistTools REQUIRED)
 find_package(Glacier 0.8 COMPONENTS App REQUIRED)
 
 add_subdirectory(src)
+
+if(BUILD_TESTS)
+    enable_testing()
+    add_subdirectory(tests)
+endif()
 
 # Translations
 file(GLOB TS_FILES translations/*.ts)

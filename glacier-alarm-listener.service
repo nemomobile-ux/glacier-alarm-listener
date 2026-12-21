@@ -8,5 +8,7 @@ Wants=ngfd.service pulseaudio.service
 [Service]
 Type=dbus
 BusName=com.nokia.voland
-ExecStart=/usr/bin/glacier-alarm-listener
+ExecStart=/usr/bin/glacier-alarm-listener --prestart
+# The listener quits after the last alarm; an app it started (Open of a reminder) keeps running
+KillMode=process
 #ExecStopPost=/usr/bin/glacier-alarm-listener

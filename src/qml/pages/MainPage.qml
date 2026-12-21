@@ -11,11 +11,16 @@ Page {
 
     id: mainPage
 
-    property bool feedbackPlaying: app.visible && (alarmHandler.activeDialogs.length > 0);
+    property var dialogs: reminders.fullScreenDialogs
+    property bool feedbackPlaying: app.visible && (dialogs.length > 0);
+    // "Timer" when only countdowns are shown
+    readonly property string title: dialogs.length > 0 && dialogs.every(function (dialog) {
+        return dialog.type === Alarm.Countdown
+    }) ? qsTr("Timer") : qsTr("Alarm")
 
     headerTools: HeaderToolsLayout {
         id: tools
-        title: qsTr("Alarm")
+        title: mainPage.title
 
         tools: [
         ]
@@ -34,7 +39,7 @@ Page {
     }
 
     Text {
-        visible: alarmHandler.activeDialogs.length === 0
+        visible: dialogs.length === 0
         anchors.fill: parent
         horizontalAlignment: Text.AlignHCenter
         verticalAlignment: Text.AlignVCenter
@@ -49,13 +54,13 @@ Page {
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.bottom: buttonRow.top
-        model: alarmHandler.activeDialogs.length
+        model: dialogs.length
 
         delegate: Component {
             id: delegateComponent
             Loader {
-                source: eventTypeToComponent(alarmHandler.activeDialogs[index].type)
-                property var dialog: alarmHandler.activeDialogs[index]
+                source: eventTypeToComponent(dialogs[index].type)
+                property var dialog: dialogs[index]
                 width: parent.width
 
             }
@@ -77,8 +82,8 @@ Page {
             primary: true
             text: qsTr("Dismiss All")
             onClicked: {
-                while (alarmHandler.activeDialogs.length > 0) {
-                    alarmHandler.activeDialogs[0].dismiss()
+                while (dialogs.length > 0) {
+                    dialogs[0].dismiss()
                 }
 
             }
@@ -88,8 +93,8 @@ Page {
             height: parent.height
             text: qsTr("Snooze All")
             onClicked: {
-                while (alarmHandler.activeDialogs.length > 0) {
-                    alarmHandler.activeDialogs[0].snooze()
+                while (dialogs.length > 0) {
+                    dialogs[0].snooze()
                 }
             }
         }
@@ -165,7 +170,7 @@ Page {
     NonGraphicalFeedback {
         id: feedback
 
-        event: eventTypeToNGFEvent(chooseEventToPlay(alarmHandler.activeDialogs))
+        event: eventTypeToNGFEvent(chooseEventToPlay(dialogs))
         onEventChanged: {
             console.log("event " + event)
         }

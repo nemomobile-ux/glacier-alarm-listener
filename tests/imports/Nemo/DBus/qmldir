@@ -1,0 +1,3 @@
+module Nemo.DBus
+DBusAdaptor 1.0 DBusAdaptor.qml
+singleton FakeBus 1.0 FakeBus.qml

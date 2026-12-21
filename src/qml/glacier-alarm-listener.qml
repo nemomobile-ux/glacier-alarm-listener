@@ -5,10 +5,34 @@ import Nemo.Controls
 import Nemo.Alarms
 
 import "pages"
-// import "components"
+import "components"
 
 ApplicationWindow {
     id: app
+
+    title: mainPage.title
+
+    // Closed by the user without an answer: quit as before; timed opens the dialogs again
+    onVisibleChanged: {
+        if (!visible && reminders.fullScreenDialogs.length > 0) {
+            Qt.quit()
+        }
+    }
+
+    ReminderNotifications {
+        id: reminders
+        dialogs: alarmHandler.activeDialogs
+
+        // The window starts hidden (--prestart) and shows only clock alarms and countdowns
+        onFullScreenDialogsChanged: {
+            if (fullScreenDialogs.length > 0) {
+                app.show()
+                app.raise()
+            } else {
+                app.hide()
+            }
+        }
+    }
 
     AlarmHandler {
         id: alarmHandler
@@ -50,7 +74,7 @@ ApplicationWindow {
 
 
     initialPage: MainPage {
-
+        id: mainPage
     }
 
 }

@@ -26,7 +26,6 @@ int main(int argc, char* argv[])
     //    }
 
     QQuickWindow* window = GlacierApp::showWindow();
-    window->setTitle(QObject::tr("Alarm"));
     window->setIcon(QIcon("/usr/share/glacier-alarmclock/images/icon-app-clock.png"));
 
     return app->exec();
