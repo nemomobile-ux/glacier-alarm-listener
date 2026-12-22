@@ -9,5 +9,6 @@
         <file>components/CalendarDelegate.qml</file>
         <file>components/ListViewItemForEvent.qml</file>
         <file>components/ReminderNotifications.qml</file>
+        <file>components/RingTimeout.qml</file>
     </qresource>
 </RCC>
