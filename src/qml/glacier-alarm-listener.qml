@@ -34,6 +34,10 @@ ApplicationWindow {
         }
     }
 
+    RingTimeout {
+        dialogs: reminders.fullScreenDialogs
+    }
+
     AlarmHandler {
         id: alarmHandler
         property var activeClockDialogs: []
